@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Space 5 Pro</title>
+<meta name="claude:search" content="تطبيق عربي وإنجليزي للسفر يقارن تكاليف 90 مدينة حول العالم، يحسب ميزانية الرحلة حسب عدد الأيام والأشخاص ونمط السفر، ويضم قائمة تجهيز وأسعار صرف وروابط خرائط Google.">
+<style>
+:root{--bg:#0b0f1e;--card:#131a33;--card2:#1a2344;--line:#26305a;--txt:#f1f5ff;--mut:#8a94b8;--acc:#22d3ee;--acc2:#0ea5e9;--ok:#4ade80;--warn:#fb923c;--btnTxt:#06121a;--bad:#f87171}
+body.light{--bg:#f3f6fb;--card:#fff;--card2:#eef2fa;--line:#dde3f0;--txt:#1b2238;--mut:#667090;--acc:#0284c7;--acc2:#0369a1;--ok:#15803d;--warn:#c2410c;--btnTxt:#fff;--bad:#dc2626}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--txt);min-height:100vh;padding:env(safe-area-inset-top,0px) 0 96px}
+header{position:sticky;top:0;z-index:50;background:var(--bg);padding:14px 16px 10px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:21px;font-weight:800;background:linear-gradient(90deg,var(--acc),#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ibtns{display:flex;gap:8px}
+.ibtn{background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:7px 11px;font-weight:700;font-size:13px;cursor:pointer}
+main{padding:14px 16px}
+.view{display:none}.view.show{display:block}
+input,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:15px;outline:none;-webkit-appearance:none;appearance:none}
+input:focus,select:focus{border-color:var(--acc)}
+.row2{display:flex;gap:8px;margin-bottom:10px}
+.row2>*{flex:1;min-width:0}
+.mb{margin-bottom:10px}
+.sortline{font-size:12px;color:var(--mut);margin:8px 0 10px}
+.grid{display:grid;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.cname{font-size:17px;font-weight:800}
+.dish{font-size:13px;color:var(--warn);margin-top:3px}
+.badge{font-size:10px;color:var(--ok);border:1px solid var(--ok);border-radius:8px;padding:1px 6px;margin-inline-start:6px;vertical-align:middle}
+.iconbtn{background:none;border:none;color:var(--mut);font-size:20px;cursor:pointer;padding:2px 4px}
+.iconbtn.on{color:#facc15}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.stats div{background:var(--card2);border-radius:10px;padding:8px;text-align:center}
+.stats span{display:block;font-size:11px;color:var(--mut)}
+.stats b{font-size:13px;color:var(--acc)}
+.maps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.maps a{text-align:center;text-decoration:none;font-size:12px;font-weight:700;padding:9px 4px;border-radius:10px;color:var(--btnTxt)}
+.m-h{background:var(--acc)}.m-f{background:var(--warn)}.m-t{background:#a78bfa}
+.edit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.edit-btns{display:flex;gap:8px;margin-top:10px}
+.btn{background:linear-gradient(135deg,var(--acc),var(--acc2));color:var(--btnTxt);border:none;border-radius:12px;padding:12px 14px;font-weight:800;font-size:15px;cursor:pointer;width:100%}
+.btn.ghost{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+.btn.small{width:auto;padding:8px 14px;font-size:13px}
+.btn.danger{background:none;color:var(--bad);border:1px solid var(--bad)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.panel h2{font-size:16px;margin-bottom:12px;color:var(--acc)}
+.lbl{font-size:12px;color:var(--mut);margin:8px 0 5px;display:block}
+.toggle{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:10px;color:var(--mut)}
+.toggle input{width:auto}
+.total{font-size:30px;font-weight:900;text-align:center;margin:10px 0 4px;color:var(--ok)}
+.sub{text-align:center;font-size:12px;color:var(--mut);margin-bottom:12px}
+.bar{margin-bottom:10px}
+.bar-head{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
+.bar-track{height:9px;background:var(--card2);border-radius:6px;overflow:hidden}
+.bar-fill{height:100%;border-radius:6px;transition:width .4s}
+.note{font-size:12px;color:var(--mut);margin-top:10px;line-height:1.6}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:10px 6px;border-bottom:1px solid var(--line);text-align:center}
+th{color:var(--mut);font-weight:600;font-size:12px}
+.win{color:var(--ok);font-weight:800}
+.hist{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card2);border-radius:12px;padding:12px;margin-bottom:8px}
+.hist small{color:var(--mut);font-size:11px}
+.hist b{color:var(--ok)}
+.del{background:none;border:none;color:var(--bad);font-size:18px;cursor:pointer}
+.check{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line);font-size:14px}
+.check input{width:auto;transform:scale(1.2)}
+.check.done span{text-decoration:line-through;color:var(--mut)}
+.rate-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.rate-row span{flex:1;font-size:14px;font-weight:700}
+.rate-row input{width:120px;text-align:center}
+textarea{width:100%;min-height:90px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--txt);font-size:12px;direction:ltr;font-family:monospace}
+.empty{text-align:center;color:var(--mut);padding:30px 10px;font-size:14px}
+.tabbar{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:60}
+.tabbar button{flex:1;background:none;border:none;color:var(--mut);font-size:11px;font-weight:700;padding:6px 0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+.tabbar .ico{font-size:19px}
+.tabbar button.on{color:var(--acc)}
+.toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:var(--card2);color:var(--txt);border:1px solid var(--acc);padding:10px 18px;border-radius:22px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:90;max-width:90%;text-align:center}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">Space 5 Pro</div>
+  <div class="ibtns">
+    <button class="ibtn" id="themeBtn" onclick="toggleTheme()">☀️</button>
+    <button class="ibtn" id="langBtn" onclick="toggleLang()">EN</button>
+  </div>
+</header>
+
+<main>
+  <!-- المدن -->
+  <section class="view show" id="v-cities">
+    <input id="q" class="mb" type="text" oninput="renderCities()">
+    <select id="sortBy" class="mb" onchange="renderCities()"></select>
+    <div class="sortline" id="countLine"></div>
+    <div class="grid" id="cityGrid"></div>
+  </section>
+
+  <!-- الميزانية -->
+  <section class="view" id="v-budget">
+    <div class="panel">
+      <h2 id="bTitle"></h2>
+      <label class="lbl" id="lCity"></label>
+      <select id="bCity" class="mb" onchange="saveBud();renderBudget()"></select>
+      <div class="row2">
+        <div><label class="lbl" id="lDays"></label><input id="bDays" type="text" inputmode="numeric" oninput="saveBud();renderBudget()"></div>
+        <div><label class="lbl" id="lPeople"></label><input id="bPeople" type="text" inputmode="numeric" oninput="saveBud();renderBudget()"></div>
+      </div>
+      <div class="row2">
+        <div><label class="lbl" id="lStyle"></label><select id="bStyle" onchange="saveBud();renderBudget()"></select></div>
+        <div><label class="lbl" id="lCur"></label><select id="bCur" onchange="setCur()"></select></div>
+      </div>
+      <label class="toggle"><input type="checkbox" id="bBuffer" onchange="saveBud();renderBudget()"> <span id="lBuffer"></span></label>
+    </div>
+    <div class="panel">
+      <div class="total" id="bTotal">—</div>
+      <div class="sub" id="bSub"></div>
+      <div id="bBars"></div>
+      <div class="row2" style="margin-top:12px">
+        <button class="btn" onclick="saveBudget()" id="bSave"></button>
+        <button class="btn ghost" onclick="shareBudget()" id="bShare"></button>
+      </div>
+      <div class="note" id="bNote"></div>
+    </div>
+  </section>
+
+  <!-- المقارنة -->
+  <section class="view" id="v-compare">
+    <div class="panel">
+      <h2 id="cTitle"></h2>
+      <div class="row2">
+        <select id="cA" onchange="renderCompare()"></select>
+        <select id="cB" onchange="renderCompare()"></select>
+      </div>
+    </div>
+    <div class="panel"><div id="cTable"></div></div>
+  </section>
+
+  <!-- المحفوظات -->
+  <section class="view" id="v-saved">
+    <div class="panel">
+      <h2 id="sTitle"></h2>
+      <div id="savedList"></div>
+      <button class="btn ghost" style="margin-top:10px" onclick="clearSaved()" id="sClear"></button>
+    </div>
+  </section>
+
+  <!-- المزيد -->
+  <section class="view" id="v-more">
+    <div class="panel">
+      <h2 id="chTitle"></h2>
+      <div id="checklist"></div>
+    </div>
+    <div class="panel">
+      <h2 id="rTitle"></h2>
+      <div id="rates"></div>
+      <button class="btn ghost" onclick="resetRates()" id="rReset"></button>
+    </div>
+    <div class="panel">
+      <h2 id="bkTitle"></h2>
+      <textarea id="backup" placeholder=""></textarea>
+      <div class="row2" style="margin-top:10px">
+        <button class="btn ghost" onclick="exportData()" id="bkExp"></button>
+        <button class="btn ghost" onclick="importData()" id="bkImp"></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="tabbar">
+  <button class="on" data-v="cities" onclick="showView('cities')"><span class="ico">🌍</span><span class="lbl2"></span></button>
+  <button data-v="budget" onclick="showView('budget')"><span class="ico">🧮</span><span class="lbl2"></span></button>
+  <button data-v="compare" onclick="showView('compare')"><span class="ico">⚖️</span><span class="lbl2"></span></button>
+  <button data-v="saved" onclick="showView('saved')"><span class="ico">📁</span><span class="lbl2"></span></button>
+  <button data-v="more" onclick="showView('more')"><span class="ico">⋯</span><span class="lbl2"></span></button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== المدن: [English, عربي, أكل/يوم, فندق/ليلة, مواصلات/يوم, طبق مشهور] =====
+// تنبيه: الأسعار تقريبية من معلومات عامة. يمكنك تعديلها من زر ✏️ في بطاقة كل مدينة.
+const CITIES=[
+["London","لندن",20,150,10,"Fish and Chips"],["New York","نيويورك",25,200,12,"Burger"],["Damascus","دمشق",5,30,2,"Shawarma"],["Dubai","دبي",15,120,8,"Machboos"],["Paris","باريس",22,180,11,"Croissant"],["Tokyo","طوكيو",18,140,9,"Sushi"],["Berlin","برلين",15,100,8,"Currywurst"],["Istanbul","إسطنبول",10,70,5,"Doner"],["Cairo","القاهرة",8,50,3,"Koshari"],["Riyadh","الرياض",12,90,6,"Kabsa"],["Amsterdam","أمستردام",18,120,9,"Stroopwafel"],["Rome","روما",20,130,7,"Pizza"],["Madrid","مدريد",18,110,8,"Paella"],["Moscow","موسكو",15,90,5,"Borscht"],["Beijing","بكين",12,80,4,"Peking Duck"],["Seoul","سيول",18,100,6,"Kimchi"],["Bangkok","بانكوك",10,60,4,"Pad Thai"],["Singapore","سنغافورة",20,160,10,"Chilli Crab"],["Hong Kong","هونغ كونغ",22,180,12,"Dim Sum"],["Sydney","سيدني",25,170,11,"Meat Pie"],["Toronto","تورونتو",20,140,9,"Poutine"],["Vancouver","فانكوفر",22,160,10,"Salmon"],["Los Angeles","لوس أنجلوس",24,190,13,"Tacos"],["Chicago","شيكاغو",20,150,10,"Deep Dish Pizza"],["Miami","ميامي",23,170,11,"Cuban Sandwich"],["Mexico City","مكسيكو سيتي",12,80,5,"Tacos al Pastor"],["Rio de Janeiro","ريو دي جانيرو",15,100,7,"Feijoada"],["Buenos Aires","بوينس آيرس",14,90,6,"Asado"],["Lima","ليما",12,70,5,"Ceviche"],["Bogota","بوغوتا",10,60,4,"Bandeja Paisa"],["Santiago","سانتياغو",15,95,7,"Empanada"],["Sao Paulo","ساو باولو",16,105,8,"Feijoada"],["Lisbon","لشبونة",18,120,8,"Pastel de Nata"],["Barcelona","برشلونة",20,140,9,"Paella"],["Munich","ميونخ",18,130,8,"Pretzel"],["Vienna","فيينا",19,135,8,"Wiener Schnitzel"],["Prague","براغ",15,100,6,"Goulash"],["Warsaw","وارسو",12,80,5,"Pierogi"],["Athens","أثينا",16,110,7,"Souvlaki"],["Dublin","دبلن",20,150,10,"Fish and Chips"],["Edinburgh","إدنبرة",18,130,8,"Haggis"],["Brussels","بروكسل",19,140,9,"Waffles"],["Zurich","زيورخ",25,200,12,"Fondue"],["Geneva","جنيف",24,190,11,"Raclette"],["Stockholm","ستوكهولم",22,170,10,"Meatballs"],["Oslo","أوسلو",23,180,11,"Salmon"],["Copenhagen","كوبنهاغن",22,175,10,"Smorrebrod"],["Helsinki","هلسنكي",20,150,9,"Karjalanpiirakka"],["Reykjavik","ريكيافيك",25,200,12,"Lamb"],["Casablanca","الدار البيضاء",10,60,4,"Couscous"],["Tunis","تونس",8,50,3,"Couscous"],["Algiers","الجزائر",9,55,4,"Couscous"],["Beirut","بيروت",12,80,6,"Hummus"],["Amman","عمان",10,70,5,"Mansaf"],["Kuwait City","مدينة الكويت",15,120,8,"Machboos"],["Doha","الدوحة",18,140,9,"Machboos"],["Muscat","مسقط",14,100,7,"Shuwa"],["Manama","المنامة",16,110,8,"Machboos"],["Sanaa","صنعاء",7,40,3,"Saltah"],["Baghdad","بغداد",8,45,3,"Masgouf"],["Tehran","طهران",12,70,5,"Kebab"],["Kabul","كابول",6,35,2,"Kabuli Pulao"],["Islamabad","إسلام آباد",9,50,4,"Biryani"],["New Delhi","نيودلهي",10,60,4,"Curry"],["Mumbai","مومباي",12,80,5,"Pav Bhaji"],["Dhaka","دكا",7,40,3,"Biryani"],["Kathmandu","كاتماندو",8,45,3,"Momo"],["Colombo","كولومبو",9,50,4,"Rice and Curry"],["Kuala Lumpur","كوالالمبور",12,70,5,"Nasi Lemak"],["Jakarta","جاكرتا",10,60,4,"Satay"],["Manila","مانيلا",11,65,5,"Adobo"],["Hanoi","هانوي",9,50,4,"Pho"]
+];
+
+const DEFAULT_RATES={USD:1,EUR:0.92,GBP:0.79,SAR:3.75,AED:3.67,EGP:50.5};
+const SYM={USD:'$',EUR:'€',GBP:'£',SAR:'ر.س',AED:'د.إ',EGP:'ج.م'};
+const STYLE={budget:{food:0.8,hotel:0.7},mid:{food:1,hotel:1},lux:{food:1.6,hotel:2.2}};
+const CHECKLIST=[
+  ["نسخة من جواز السفر وصوره على الهاتف","Passport copy and photos on phone"],
+  ["تحقق من صلاحية الجواز (غالباً 6 أشهر)","Check passport validity (often 6 months)"],
+  ["التأشيرة وموعدها","Visa and its dates"],
+  ["تأمين السفر","Travel insurance"],
+  ["خرائط Google دون اتصال للمدينة","Offline Google Maps for the city"],
+  ["إبلاغ البنك بالسفر","Notify bank of travel"],
+  ["مبلغ نقدي بعملة البلد","Some cash in local currency"],
+  ["محول كهرباء وشاحن متنقل","Power adapter and power bank"],
+  ["أدوية شخصية مع وصفتها","Personal medicine with prescription"],
+  ["أرقام الطوارئ وعنوان الفندق","Emergency numbers and hotel address"]
+];
+
+const T={
+ar:{tabs:["المدن","الميزانية","مقارنة","المحفوظات","المزيد"],search:"ابحث عن مدينة أو طبق...",
+ sort:["الاسم","الأرخص أولاً","الأغلى أولاً","المفضلة أولاً"],count:n=>`${n} مدينة`,noRes:"لا توجد نتائج",
+ food:"أكل/يوم",hotel:"فندق/ليلة",transport:"مواصلات/يوم",edit:"✏️",custom:"معدّل",
+ mapH:"🏨 فنادق",mapF:"🍽️ أكل رخيص",mapT:"🛠️ أدوات",
+ bTitle:"🧮 حاسبة الميزانية",lCity:"المدينة",lDays:"عدد الأيام",lPeople:"عدد الأشخاص",lStyle:"نمط السفر",lCur:"العملة",
+ styles:["اقتصادي","متوسط","فاخر"],lBuffer:"إضافة 10% احتياطي للطوارئ",perPerson:"للشخص الواحد",
+ bars:{food:"الأكل",hotel:"الفنادق",transport:"المواصلات",buffer:"احتياطي"},
+ save:"💾 حفظ",share:"📤 مشاركة",bNote:"الأسعار تقريبية للتخطيط فقط. الفنادق محسوبة بغرفة لكل شخصين.",
+ cTitle:"⚖️ مقارنة مدينتين",cDaily:"التكلفة اليومية",cHotel:"الفندق/ليلة",cWeek:"أسبوع (فندق + أكل + مواصلات)",cLower:"الأرخص",
+ sTitle:"📁 الميزانيات المحفوظة",sEmpty:"لا توجد ميزانيات محفوظة بعد",sClear:"🗑️ مسح الكل",
+ chTitle:"✅ قائمة تجهيز السفر",rTitle:"💱 أسعار الصرف",rReset:"↺ استعادة الأسعار الافتراضية",
+ bkTitle:"💾 نسخ احتياطي",bkExp:"تصدير البيانات",bkImp:"استيراد من النص",bkPh:"الصق النسخة الاحتياطية هنا",
+ saved:"تم الحفظ ✅",copied:"تم النسخ ✅",bad:"أدخل أرقاماً صحيحة",imported:"تم الاستيراد ✅",badImport:"النص غير صالح",
+ shareTxt:(c,d,p,t)=>`ميزانية ${c} لـ ${d} يوم ولـ ${p} شخص: ${t}`,days:"يوم",people:"شخص",ok:"حفظ",cancel:"إلغاء",
+ resetOne:"↺ افتراضي"},
+en:{tabs:["Cities","Budget","Compare","Saved","More"],search:"Search city or dish...",
+ sort:["Name","Cheapest first","Most expensive first","Favorites first"],count:n=>`${n} cities`,noRes:"No results",
+ food:"Food/day",hotel:"Hotel/night",transport:"Transport/day",edit:"✏️",custom:"edited",
+ mapH:"🏨 Hotels",mapF:"🍽️ Cheap food",mapT:"🛠️ Tools",
+ bTitle:"🧮 Budget Calculator",lCity:"City",lDays:"Days",lPeople:"People",lStyle:"Travel style",lCur:"Currency",
+ styles:["Budget","Mid-range","Luxury"],lBuffer:"Add 10% emergency buffer",perPerson:"per person",
+ bars:{food:"Food",hotel:"Hotels",transport:"Transport",buffer:"Buffer"},
+ save:"💾 Save",share:"📤 Share",bNote:"Prices are approximate, for planning only. Hotels assume one room per two people.",
+ cTitle:"⚖️ Compare two cities",cDaily:"Daily cost",cHotel:"Hotel/night",cWeek:"Full week (hotel + food + transport)",cLower:"Cheaper",
+ sTitle:"📁 Saved budgets",sEmpty:"No saved budgets yet",sClear:"🗑️ Clear all",
+ chTitle:"✅ Travel checklist",rTitle:"💱 Exchange rates",rReset:"↺ Reset default rates",
+ bkTitle:"💾 Backup",bkExp:"Export data",bkImp:"Import from text",bkPh:"Paste backup here",
+ saved:"Saved ✅",copied:"Copied ✅",bad:"Enter valid numbers",imported:"Imported ✅",badImport:"Invalid text",
+ shareTxt:(c,d,p,t)=>`${c} budget for ${d} days, ${p} people: ${t}`,days:"days",people:"people",ok:"Save",cancel:"Cancel",
+ resetOne:"↺ default"}
+};
+
+// ===== الحالة والتخزين =====
+const DEFAULTS={lang:'ar',theme:'dark',cur:'USD',fav:[],saved:[],custom:{},rates:{...DEFAULT_RATES},checks:{},bud:{ci:0,days:7,people:1,style:'mid',buffer:true},cmp:{a:0,b:4},sort:'0'};
+let state=loadState();
+let editing=null;
+let lastRes=null;
+
+function loadState(){
+  try{
+    const s=JSON.parse(localStorage.getItem('space5pro'))||{};
+    return {...DEFAULTS,...s,rates:{...DEFAULT_RATES,...(s.rates||{})},bud:{...DEFAULTS.bud,...(s.bud||{})},cmp:{...DEFAULTS.cmp,...(s.cmp||{})}};
+  }catch(e){return {...DEFAULTS,rates:{...DEFAULT_RATES}}}
+}
+function persist(){try{localStorage.setItem('space5pro',JSON.stringify(state))}catch(e){}}
+const L=()=>T[state.lang];
+
+// ===== أدوات مساعدة =====
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function parseNum(v,min,max){const ar='٠١٢٣٤٥٦٧٨٩';const s=String(v).trim().replace(/[٠-٩]/g,ch=>ar.indexOf(ch));const n=parseInt(s,10);return(isNaN(n)||n<min||n>max)?null:n}
+function money(usd){const cur=state.cur;const v=Math.round(usd*state.rates[cur]);return `${SYM[cur]} ${v.toLocaleString('en-US')}`}
+function mapUrl(q){return 'https://www.google.com/maps/search/'+encodeURIComponent(q)}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2200)}
+function cityName(i){const c=CITIES[i];return state.lang==='ar'?c[1]:c[0]}
+function city(i){
+  const b=CITIES[i],o=state.custom[i];
+  return {name:b[0],ar:b[1],dish:b[5],food:o?o.food:b[2],hotel:o?o.hotel:b[3],transport:o?o.transport:b[4],edited:!!o};
+}
+function fill(id,opts,val){
+  const el=document.getElementById(id);el.innerHTML='';
+  opts.forEach(([v,t])=>{const op=document.createElement('option');op.value=v;op.textContent=t;el.appendChild(op)});
+  el.value=(val!=null&&opts.some(o=>String(o[0])===String(val)))?String(val):String(opts[0][0]);
+}
+function setTxt(id,txt){const e=document.getElementById(id);if(e)e.textContent=txt}
+
+// ===== المدن =====
+function renderCities(){
+  const t=L();
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  const sortBy=document.getElementById('sortBy').value||'0';
+  state.sort=sortBy;
+  let list=CITIES.map((_,i)=>i).filter(i=>{
+    if(!q)return true;
+    const b=CITIES[i];
+    return b[0].toLowerCase().includes(q)||b[1].includes(q)||b[5].toLowerCase().includes(q);
+  });
+  const daily=i=>{const c=city(i);return c.food+c.transport};
+  if(sortBy==='1')list.sort((a,b)=>daily(a)-daily(b));
+  else if(sortBy==='2')list.sort((a,b)=>daily(b)-daily(a));
+  else if(sortBy==='3')list.sort((a,b)=>(state.fav.includes(b)-state.fav.includes(a))||CITIES[a][0].localeCompare(CITIES[b][0]));
+  else list.sort((a,b)=>CITIES[a][0].localeCompare(CITIES[b][0]));
+  setTxt('countLine',t.count(list.length));
+  const g=document.getElementById('cityGrid');
+  if(!list.length){g.innerHTML=`<div class="empty">${t.noRes}</div>`;return}
+  g.innerHTML=list.map(cityCard).join('');
+}
+function cityCard(i){
+  const t=L(),c=city(i),nm=esc(cityName(i)),fav=state.fav.includes(i);
+  if(editing===i){
+    return `<div class="card">
+      <div class="cname">${nm}</div>
+      <div class="edit-grid">
+        <div><label class="lbl">${t.food}</label><input id="ef${i}" type="text" inputmode="decimal" value="${c.food}"></div>
+        <div><label class="lbl">${t.hotel}</label><input id="eh${i}" type="text" inputmode="decimal" value="${c.hotel}"></div>
+        <div><label class="lbl">${t.transport}</label><input id="et${i}" type="text" inputmode="decimal" value="${c.transport}"></div>
+      </div>
+      <div class="edit-btns">
+        <button class="btn small" onclick="saveEdit(${i})">${t.ok}</button>
+        <button class="btn ghost small" onclick="cancelEdit()">${t.cancel}</button>
+        ${c.edited?`<button class="btn ghost small" onclick="resetOne(${i})">${t.resetOne}</button>`:''}
+      </div>
+    </div>`;
+  }
+  return `<div class="card">
+    <div class="card-top">
+      <div>
+        <div class="cname">${nm}${c.edited?`<span class="badge">${t.custom}</span>`:''}</div>
+        <div class="dish">🍽️ ${esc(c.dish)}</div>
+      </div>
+      <div>
+        <button class="iconbtn ${fav?'on':''}" onclick="toggleFav(${i})" aria-label="favorite">★</button>
+        <button class="iconbtn" onclick="startEdit(${i})" aria-label="edit">✏️</button>
+      </div>
+    </div>
+    <div class="stats">
+      <div><span>${t.food}</span><b>${money(c.food)}</b></div>
+      <div><span>${t.hotel}</span><b>${money(c.hotel)}</b></div>
+      <div><span>${t.transport}</span><b>${money(c.transport)}</b></div>
+    </div>
+    <div class="maps">
+      <a class="m-h" target="_blank" rel="noopener" href="${mapUrl('cheap hotel in '+c.name)}">${t.mapH}</a>
+      <a class="m-f" target="_blank" rel="noopener" href="${mapUrl('cheap restaurant in '+c.name)}">${t.mapF}</a>
+      <a class="m-t" target="_blank" rel="noopener" href="${mapUrl('hardware store in '+c.name)}">${t.mapT}</a>
+    </div>
+  </div>`;
+}
+function toggleFav(i){const k=state.fav.indexOf(i);if(k>=0)state.fav.splice(k,1);else state.fav.push(i);persist();renderCities()}
+function startEdit(i){editing=i;renderCities()}
+function cancelEdit(){editing=null;renderCities()}
+function saveEdit(i){
+  const vals=['ef','eh','et'].map(p=>{const raw=String(document.getElementById(p+i).value).trim().replace(',','.');const n=parseFloat(raw);return(isNaN(n)||n<0||n>100000)?null:Math.round(n*100)/100});
+  if(vals.some(v=>v===null)){toast(L().bad);return}
+  state.custom[i]={food:vals[0],hotel:vals[1],transport:vals[2]};
+  editing=null;persist();renderAll();
+}
+function resetOne(i){delete state.custom[i];editing=null;persist();renderAll()}
+
+// ===== الميزانية =====
+function saveBud(){
+  state.bud={
+    ci:+document.getElementById('bCity').value,
+    days:document.getElementById('bDays').value,
+    people:document.getElementById('bPeople').value,
+    style:document.getElementById('bStyle').value,
+    buffer:document.getElementById('bBuffer').checked
+  };
+  persist();
+}
+function renderBudget(){
+  const t=L();
+  const ci=+document.getElementById('bCity').value;
+  const days=parseNum(document.getElementById('bDays').value,1,3650);
+  const people=parseNum(document.getElementById('bPeople').value,1,50);
+  const style=document.getElementById('bStyle').value;
+  if(days===null||people===null){setTxt('bTotal','—');setTxt('bSub',t.bad);document.getElementById('bBars').innerHTML='';lastRes=null;return}
+  const c=city(ci),s=STYLE[style];
+  const rooms=Math.ceil(people/2);
+  const parts={food:c.food*s.food*days*people,hotel:c.hotel*s.hotel*days*rooms,transport:c.transport*days*people};
+  const sum=parts.food+parts.hotel+parts.transport;
+  parts.buffer=document.getElementById('bBuffer').checked?sum*0.1:0;
+  const total=sum+parts.buffer;
+  lastRes={ci,days,people,style,total};
+  setTxt('bTotal',money(total));
+  setTxt('bSub',`${money(total/people)} ${t.perPerson}`);
+  const colors={food:'#fb923c',hotel:'#22d3ee',transport:'#a78bfa',buffer:'#4ade80'};
+  document.getElementById('bBars').innerHTML=Object.keys(parts).map(k=>{
+    const pct=total?Math.round(parts[k]/total*100):0;
+    return `<div class="bar"><div class="bar-head"><span>${t.bars[k]}</span><span>${money(parts[k])} · ${pct}%</span></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${colors[k]}"></div></div></div>`;
+  }).join('');
+}
+function setCur(){state.cur=document.getElementById('bCur').value;persist();renderAll()}
+function saveBudget(){
+  const t=L();
+  if(!lastRes){toast(t.bad);return}
+  state.saved.unshift({ci:lastRes.ci,days:lastRes.days,people:lastRes.people,style:lastRes.style,totalUSD:lastRes.total,date:Date.now()});
+  state.saved=state.saved.slice(0,50);persist();toast(t.saved);renderSaved();
+}
+async function shareBudget(){
+  const t=L();
+  if(!lastRes){toast(t.bad);return}
+  const txt=t.shareTxt(cityName(lastRes.ci),lastRes.days,lastRes.people,money(lastRes.total));
+  try{
+    if(navigator.share){await navigator.share({text:txt});return}
+    if(navigator.clipboard){await navigator.clipboard.writeText(txt);toast(t.copied);return}
+  }catch(e){}
+  toast(txt);
+}
+
+// ===== المقارنة =====
+function renderCompare(){
+  const t=L();
+  const a=+document.getElementById('cA').value,b=+document.getElementById('cB').value;
+  state.cmp={a,b};persist();
+  const ca=city(a),cb=city(b);
+  const wk=c=>(c.food+c.transport+c.hotel)*7;
+  const rows=[[t.cDaily,ca.food+ca.transport,cb.food+cb.transport],[t.cHotel,ca.hotel,cb.hotel],[t.cWeek,wk(ca),wk(cb)]];
+  const cell=(v,o)=>`<span class="${v<o?'win':''}">${money(v)}</span>`;
+  document.getElementById('cTable').innerHTML=`<table>
+    <tr><th></th><th>${esc(cityName(a))}</th><th>${esc(cityName(b))}</th></tr>
+    ${rows.map(r=>`<tr><td style="text-align:start">${esc(r[0])}</td><td>${cell(r[1],r[2])}</td><td>${cell(r[2],r[1])}</td></tr>`).join('')}
+    <tr><td colspan="3" style="color:var(--ok);font-weight:700;padding-top:12px">${t.cLower}: ${esc(wk(ca)<=wk(cb)?cityName(a):cityName(b))}</td></tr>
+  </table>`;
+}
+
+// ===== المحفوظات =====
+function renderSaved(){
+  const t=L();
+  const box=document.getElementById('savedList');
+  if(!state.saved.length){box.innerHTML=`<div class="empty">${t.sEmpty}</div>`;return}
+  const loc=state.lang==='ar'?'ar-EG':'en-US';
+  box.innerHTML=state.saved.map((s,idx)=>`
+    <div class="hist">
+      <div>
+        <div style="font-weight:700">${esc(cityName(s.ci))}</div>
+        <small>${s.days} ${t.days} · ${s.people} ${t.people} · ${esc(t.styles[['budget','mid','lux'].indexOf(s.style)])} · ${new Date(s.date).toLocaleDateString(loc)}</small>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px"><b>${money(s.totalUSD)}</b><button class="del" onclick="delSaved(${idx})">✕</button></div>
+    </div>`).join('');
+}
+function delSaved(i){state.saved.splice(i,1);persist();renderSaved()}
+function clearSaved(){state.saved=[];persist();renderSaved()}
+
+// ===== المزيد: قائمة التجهيز + الأسعار + النسخ الاحتياطي =====
+function renderMore(){
+  const t=L(),lang=state.lang;
+  document.getElementById('checklist').innerHTML=CHECKLIST.map((item,i)=>{
+    const done=!!state.checks[i];
+    return `<label class="check ${done?'done':''}"><input type="checkbox" ${done?'checked':''} onchange="toggleCheck(${i})"><span>${esc(lang==='ar'?item[0]:item[1])}</span></label>`;
+  }).join('');
+  document.getElementById('rates').innerHTML=Object.keys(DEFAULT_RATES).filter(k=>k!=='USD').map(k=>
+    `<div class="rate-row"><span>${k} (${SYM[k]})</span><input type="text" inputmode="decimal" value="${state.rates[k]}" onchange="setRate('${k}',this.value)"></div>`
+  ).join('');
+}
+function toggleCheck(i){state.checks[i]=!state.checks[i];persist();renderMore()}
+function setRate(k,v){const n=parseFloat(String(v).replace(',','.'));if(isNaN(n)||n<=0){toast(L().bad);renderMore();return}state.rates[k]=n;persist();renderAll()}
+function resetRates(){state.rates={...DEFAULT_RATES};persist();renderAll()}
+function exportData(){
+  const box=document.getElementById('backup');
+  box.value=JSON.stringify(state);
+  box.select&&box.select();
+  if(navigator.clipboard){navigator.clipboard.writeText(box.value).then(()=>toast(L().copied),()=>{})}
+}
+function importData(){
+  const raw=document.getElementById('backup').value.trim();
+  try{
+    const s=JSON.parse(raw);
+    if(!s||typeof s!=='object')throw new Error();
+    state={...DEFAULTS,...s,rates:{...DEFAULT_RATES,...(s.rates||{})},bud:{...DEFAULTS.bud,...(s.bud||{})},cmp:{...DEFAULTS.cmp,...(s.cmp||{})}};
+    persist();renderAll();toast(L().imported);
+  }catch(e){toast(L().badImport)}
+}
+
+// ===== التنقل والإعدادات =====
+function showView(v){
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('show',s.id==='v-'+v));
+  document.querySelectorAll('.tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(v==='budget')renderBudget();
+  if(v==='compare')renderCompare();
+  if(v==='saved')renderSaved();
+  if(v==='more')renderMore();
+}
+function toggleTheme(){state.theme=state.theme==='dark'?'light':'dark';persist();applyTheme()}
+function applyTheme(){document.body.classList.toggle('light',state.theme==='light');document.getElementById('themeBtn').textContent=state.theme==='light'?'🌙':'☀️'}
+function toggleLang(){state.lang=state.lang==='ar'?'en':'ar';persist();renderAll()}
+
+function applyStatic(){
+  const t=L();
+  document.documentElement.lang=state.lang;
+  document.documentElement.dir=state.lang==='ar'?'rtl':'ltr';
+  document.getElementById('langBtn').textContent=state.lang==='ar'?'EN':'عربي';
+  document.getElementById('q').placeholder=t.search;
+  document.querySelectorAll('.tabbar button').forEach((b,i)=>{b.querySelector('.lbl2').textContent=t.tabs[i]});
+  setTxt('bTitle',t.bTitle);setTxt('lCity',t.lCity);setTxt('lDays',t.lDays);setTxt('lPeople',t.lPeople);
+  setTxt('lStyle',t.lStyle);setTxt('lCur',t.lCur);setTxt('lBuffer',t.lBuffer);
+  setTxt('bSave',t.save);setTxt('bShare',t.share);setTxt('bNote',t.bNote);
+  setTxt('cTitle',t.cTitle);setTxt('sTitle',t.sTitle);setTxt('sClear',t.sClear);
+  setTxt('chTitle',t.chTitle);setTxt('rTitle',t.rTitle);setTxt('rReset',t.rReset);
+  setTxt('bkTitle',t.bkTitle);setTxt('bkExp',t.bkExp);setTxt('bkImp',t.bkImp);
+  document.getElementById('backup').placeholder=t.bkPh;
+
+  fill('sortBy',t.sort.map((s,i)=>[i,s]),state.sort);
+  const bud=state.bud;
+  const cityOpts=CITIES.map((_,i)=>[i,cityName(i)]);
+  fill('bCity',cityOpts,bud.ci);
+  fill('bStyle',[['budget',t.styles[0]],['mid',t.styles[1]],['lux',t.styles[2]]],bud.style);
+  fill('bCur',Object.keys(DEFAULT_RATES).map(k=>[k,`${k} (${SYM[k]})`]),state.cur);
+  fill('cA',cityOpts,state.cmp.a);
+  fill('cB',cityOpts,state.cmp.b);
+  document.getElementById('bDays').value=bud.days;
+  document.getElementById('bPeople').value=bud.people;
+  document.getElementById('bBuffer').checked=!!bud.buffer;
+}
+function renderAll(){applyStatic();renderCities();renderBudget();renderCompare();renderSaved();renderMore();applyTheme()}
+
+document.addEventListener('DOMContentLoaded',renderAll);
+</script>
+</body>
+</html>
